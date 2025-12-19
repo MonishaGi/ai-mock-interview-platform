@@ -1,0 +1,169 @@
+/* index.css — paste this whole file over your current one */
+
+/* 1) Tailwind base */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2) Load Inter for a modern UI (falls back to system stack) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+/* 3) CSS variables — use these for any custom components / fallback styling */
+:root{
+  --bg-gradient-start: #f8fbff;
+  --bg-gradient-end: #f1f7ff;
+  --surface: #ffffff;
+  --muted-surface: #f8fafc;
+  --primary-600: #2563eb;
+  --primary-700: #1d4ed8;
+  --primary-50: #eff6ff;
+  --accent: var(--primary-600);
+  --card-shadow: 0 8px 30px rgba(16,24,40,0.06);
+  --soft-shadow: 0 6px 20px rgba(16,24,40,0.04);
+  --radius-xl: 1rem;
+  --radius-lg: 0.75rem;
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* 4) Base rules */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* subtle page background gradient to lift the app */
+  background: linear-gradient(180deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: #0f172a; /* slate-900 */
+  line-height: 1.45;
+  -webkit-font-feature-settings: "liga" 1;
+}
+
+/* 5) Code font */
+code, pre {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-size: 0.95em;
+}
+
+/* 6) Reusable "card" class used alongside Tailwind */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+  padding: 1rem;
+}
+
+/* small variant */
+.card-sm {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--soft-shadow);
+  padding: 0.75rem;
+}
+
+/* 7) Soft shadow utility (use with className="shadow-soft" in components) */
+.shadow-soft {
+  box-shadow: var(--soft-shadow) !important;
+}
+
+/* 8) Rounded-xl helper (for places where Tailwind class isn't used) */
+.rounded-xl {
+  border-radius: var(--radius-xl) !important;
+}
+
+/* 9) Primary button baseline for non-Tailwind buttons */
+.btn-primary {
+  background: linear-gradient(180deg, var(--primary-600), var(--primary-700));
+  color: white;
+  border-radius: 0.75rem;
+  padding: 0.6rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 6px 20px rgba(37,99,235,0.12);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.btn-primary:hover { transform: translateY(-3px); }
+.btn-primary:active { transform: translateY(0); opacity: 0.95; }
+
+/* 10) Nice focus-visible for accessibility */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+  border-radius: 0.5rem;
+}
+
+/* 11) Lightweight utility for subtle hover lift */
+.hover-lift {
+  transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s;
+}
+.hover-lift:hover { transform: translateY(-4px); }
+.hover-lift:active { transform: translateY(-1px); }
+
+/* 12) Custom scrollbar — prettier and slimmer */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#cbd5e1,#94a3b8);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg,#94a3b8,#64748b);
+}
+
+/* 13) Small helper for muted labels */
+.muted {
+  color: #64748b;
+}
+
+/* 14) Subtle divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(15,23,42,0.06), transparent);
+  margin: .5rem 0;
+}
+
+/* 15) Responsive container (if you want a CSS-based container) */
+.app-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* 16) Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift, .btn-primary, * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 17) Small print: utility for subtle badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .5rem;
+  font-size: .75rem;
+  border-radius: .5rem;
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-weight: 600;
+}
+
+/* End of file */

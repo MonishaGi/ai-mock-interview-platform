@@ -1,0 +1,26 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+instance/
+.env
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Models (VERY IMPORTANT)
+models/**/*.gguf
+models/**/*.bin
+models/embeddings/
+
+# Uploads
+uploads/
+*.wav
+*.webm
+*.mp3
+
+# OS files
+.DS_Store
+Thumbs.db
